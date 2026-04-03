@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kangen Kamu</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease;
+      max-width: 500px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: slideDown 1.5s ease;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      animation: fadeIn 3s ease;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    audio {
+      display: none;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* Love floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 6s infinite ease-in;
+      opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% { bottom: -10%; opacity: 0; }
+      50% { opacity: 0.8; }
+      100% { bottom: 110%; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="container" id="cover">
+    <h1>Ada Rindu Untukmu 💗</h1>
+    <p>Sebuah perasaan yang ingin jujur, khusus untuk Naswa Lutfiani.</p>
+    <button onclick="startExperience()">Buka Pesan 🤍</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container" id="main" style="display:none;">
+    <h1>Naswa Lutfiani 🤍</h1>
+    <p id="text"></p>
+    <button onclick="playMusic()">Putar Musik & Rasa Kangen 🎵</button>
+  </div>
+
+  <audio id="music" src="karena-kmu-cantik.mp3" loop></audio>
+
+  <script>
+    const message = `Naswa Lutfiani…
+
+Di antara jarak yang tak bisa kusebut dengan angka dan waktu yang tak pernah mau berhenti berjalan, ada satu hal yang selalu menetap: rasa kangeku padamu.
+
+Setiap pagi aku bangun dengan nama yang sama di kepala, dan setiap malam aku tidur dengan harapan yang sama—semoga suatu hari jarak ini lelah memisahkan kita.
+
+Aku sering berpura-pura baik-baik saja. Tertawa, sibuk, menjalani hari seperti biasa. Tapi ada momen-momen kecil, saat sunyi datang tanpa aba-aba, aku sadar… aku kangen. Sangat.
+
+Kangen caramu hadir walau hanya lewat layar. Kangen caramu menenangkan, walau tak pernah benar-benar bisa kugenggam. Kamu mungkin jauh, tapi entah kenapa rasamu selalu paling dekat.
+
+Jika rindu ini bisa berubah bentuk, mungkin ia sudah berjalan sendiri mencari kamu. Karena sejauh apa pun jarak memisahkan, hatiku tak pernah benar-benar pergi darimu.
+
+Jadi jika suatu malam kamu merasa dadamu hangat tanpa alasan, mungkin itu karena aku sedang sangat merindukanmu.`;
+
+    let index = 0;
+
+    function typeEffect() {
+      if (index < message.length) {
+        const char = message[index];
+        document.getElementById('text').innerHTML += char === '
+' ? '<br>' : char;
+        index++;
+        setTimeout(typeEffect, 40);
+      }
+    }
+
+    function startExperience() {
+      document.getElementById('cover').style.display = 'none';
+      document.getElementById('main').style.display = 'block';
+      typeEffect();
+    }
+
+    function playMusic() {
+      document.getElementById('music').play();
+    }
+
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
